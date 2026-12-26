@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARAKAH WEALTH — Personal Financial Dashboard</title>
+  <link rel="icon" type="image/png" href="./logo-sunda.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="./logo-sunda.png" alt="Logo Barakah Wealth khas Sunda" width="38" height="38" />
+        <div>
+          <div class="brand-name">BARAKAH WEALTH</div>
+          <div class="brand-tag">Build Your Wealth, Grow With Barakah.</div>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Navigasi utama">
+        <button class="nav-pill active" data-section="overview">Overview</button>
+        <button class="nav-pill" data-section="stocks">Saham</button>
+        <button class="nav-pill" data-section="funds">Reksadana</button>
+        <button class="nav-pill" data-section="gold">Emas</button>
+        <button class="nav-pill" data-section="savings">Tabungan & Darurat</button>
+        <button class="nav-pill" data-section="transactions">Transaksi</button>
+        <button class="nav-pill" data-section="settings">Target & Profil</button>
+      </nav>
+
+      <div class="topbar-right">
+        <label class="search-box">
+          <span>🔍</span>
+          <input id="globalSearch" type="search" placeholder="Cari transaksi / aset..." />
+        </label>
+        <button class="btn-lime sm" id="quickAddTxBtn">+ Transaksi</button>
+        <div class="avatar" title="22 thn · 2 Juli 2004">BW</div>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Left Rail (Fynix-inspired) -->
+      <aside class="rail">
+        <div class="theme-toggle">
+          <button id="lightBtn" class="rail-btn active" title="Light Mode">☀️</button>
+          <button id="darkBtn" class="rail-btn" title="Dark Mode">🌙</button>
+        </div>
+        <div class="rail-group">
+          <button class="rail-btn active" data-jump="overview" title="Overview">⊞</button>
+          <button class="rail-btn" data-jump="stocks" title="Saham Syariah">📈</button>
+          <button class="rail-btn" data-jump="funds" title="Reksadana">🌿</button>
+          <button class="rail-btn" data-jump="gold" title="Emas">✦</button>
+          <button class="rail-btn" data-jump="savings" title="Dana Darurat">🛡️</button>
+          <button class="rail-btn" data-jump="transactions" title="Buku Kas">📄</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- OVERVIEW (Fynix 3-column bento layout) -->
+        <section id="section-overview" class="section active">
+          <div class="bento-grid">
+            <!-- Column 1 -->
+            <div class="col">
+              <div class="card hero-card">
+                <div class="card-head">
+                  <div>
+                    <div class="muted">Total Kekayaan Bersih (IDR)</div>
+                    <div class="hero-val" id="netWorthVal">Rp0</div>
+                  </div>
+                  <span class="badge-emerald" id="targetPctBadge">0% ke 2031</span>
+                </div>
+                <div class="progress-wrap">
+                  <div class="progress-bar" id="targetBar" style="width:0%"></div>
+                </div>
+                <div class="meta-row">
+                  <span>Target: <strong id="goalAmountLabel">Rp50.000.000</strong></span>
+                  <span>Sisa: <strong id="goalRemainingLabel">Rp50.000.000</strong></span>
+                </div>
+                <div class="action-row">
+                  <button class="btn-dark" id="openTxIncomeBtn">+ Pemasukan</button>
+                  <button class="btn-lime" id="openTxExpenseBtn">- Pengeluaran</button>
+                </div>
+              </div>
+
+              <div class="mini-grid">
+                <div class="card mini-card">
+                  <div class="mini-label">Tabungan Utama</div>
+                  <div class="mini-val" id="miniSavings">Rp0</div>
+                  <div class="muted">Terpisah dari investasi</div>
+                </div>
+                <div class="card mini-card">
+                  <div class="mini-label">Dana Darurat</div>
+                  <div class="mini-val" id="miniEmergency">Rp0</div>
+                  <div class="muted" id="miniEmergencyPct">0% target</div>
+                </div>
+                <div class="card mini-card">
+                  <div class="mini-label">Rencana Modal Awal</div>
+                  <div class="mini-val" id="initialPlanVal">Rp5.000.000</div>
+                  <div class="muted" id="initialPlanStatusText">Status: Rencana (belum dikonfirmasi)</div>
+                </div>
+                <div class="card mini-card">
+                  <div class="mini-label">Rutin / Bulan</div>
+                  <div class="mini-val" id="miniMonthlyInvest">Rp1.000.000</div>
+                  <div class="muted">Saham 50% · Reksadana 50%</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="card-title">Grafik Perkembangan Kekayaan (2026–2031)</div>
+                    <div class="muted" id="etaLabel">Perkiraan tercapai: hitung otomatis</div>
+                  </div>
+                </div>
+                <div id="growthChart" class="bar-chart"></div>
+                <div class="formula-box" id="formulaNetWorth"></div>
+              </div>
+            </div>
+
+            <!-- Column 2 -->
+            <div class="col">
+              <div class="kpi-grid">
+                <div class="card kpi-card highlight">
+                  <div class="kpi-label">Total Investasi Saham</div>
+                  <div class="kpi-val" id="kpiStocks">Rp0</div>
+                  <div class="kpi-sub" id="kpiStocksGain">Keuntungan: Rp0</div>
+                </div>
+                <div class="card kpi-card">
+                  <div class="kpi-label">Total Reksadana</div>
+                  <div class="kpi-val" id="kpiFunds">Rp0</div>
+                  <div class="kpi-sub" id="kpiFundsGain">Keuntungan: Rp0</div>
+                </div>
+                <div class="card kpi-card">
+                  <div class="kpi-label">Total Tabungan Emas</div>
+                  <div class="kpi-val" id="kpiGold">Rp0</div>
+                  <div class="kpi-sub" id="kpiGoldGrams">0,0234 g</div>
+                </div>
+                <div class="card kpi-card">
+                  <div class="kpi-label">Total Keuntungan Investasi</div>
+                  <div class="kpi-val" id="kpiTotalGain">Rp0</div>
+                  <div class="kpi-sub">Modal vs Nilai Pasar</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Komposisi Aset (Anti-Ganda)</div>
+                  <span class="muted">IDR</span>
+                </div>
+                <div class="donut-layout">
+                  <div class="donut" id="assetDonut">
+                    <div class="donut-hole">
+                      <span class="muted">Aset</span>
+                      <strong id="donutTotal">Rp0</strong>
+                    </div>
+                  </div>
+                  <ul class="legend-list" id="assetLegend"></ul>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Arus Kas Bulanan (Pemasukan vs Pengeluaran)</div>
+                </div>
+                <div class="cash-summary">
+                  <div><span class="muted">Pemasukan:</span> <strong id="totalIncomeVal">Rp0</strong></div>
+                  <div><span class="muted">Pengeluaran:</span> <strong id="totalExpenseVal">Rp0</strong></div>
+                </div>
+                <div id="cashflowBars" class="cashflow-bars"></div>
+              </div>
+            </div>
+
+            <!-- Column 3 -->
+            <div class="col">
+              <div class="card advisor-card">
+                <div class="card-head">
+                  <div class="card-title">Amanah Planner (Lokal)</div>
+                  <span class="pill-emerald">Syariah</span>
+                </div>
+                <div class="orb"></div>
+                <div class="advisor-msg" id="advisorMsg">
+                  Prinsip: amanah, disiplin, transparan, dan tidak mencampur dana darurat dengan investasi.
+                </div>
+                <div class="plan-pills" id="planAllocationSummary"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Keamanan & Penyimpanan Data</div>
+                </div>
+                <p class="muted small-note">
+                  Data tersimpan lokal di browser (<strong>localStorage</strong>) dan <strong>belum tersinkronisasi ke cloud</strong>.
+                  Tidak terhubung otomatis ke bank/sekuritas. Selalu lakukan <strong>Export JSON</strong> sebagai cadangan.
+                </p>
+                <div class="backup-row">
+                  <button class="btn-outline" id="exportBtn">Export JSON</button>
+                  <label class="btn-outline file-label">
+                    Import JSON
+                    <input type="file" id="importInput" accept="application/json" hidden />
+                  </label>
+                  <button class="btn-danger-outline" id="resetBtn">Reset</button>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head">
+                  <div class="card-title">Riwayat Transaksi Terbaru</div>
+                  <button class="link-btn" data-jump="transactions">Lihat semua</button>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Tanggal</th>
+                        <th>Transaksi</th>
+                        <th>Jenis</th>
+                        <th>Nominal</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentTxBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAHAM -->
+        <section id="section-stocks" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Portofolio Saham Syariah (Watchlist: SIDO, MPMX, TAPG, SMSM)</div>
+                <div class="muted">Periksa Daftar Efek Syariah (DES), fundamental, valuasi, dan riwayat dividen sebelum beli.</div>
+              </div>
+              <button class="btn-lime" id="addStockBtn">+ Tambah Saham</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode / Nama</th>
+                    <th>Lot</th>
+                    <th>Avg Beli</th>
+                    <th>Harga Pasar</th>
+                    <th>Modal</th>
+                    <th>Nilai Pasar</th>
+                    <th>Untung/Rugi</th>
+                    <th>Dividen</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="stocksBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- REKSADANA -->
+        <section id="section-funds" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Portofolio Reksadana Syariah</div>
+                <div class="muted">Sucorinvest Sharia Money Market Fund & Sucorinvest Sharia Sukuk Fund Kelas A.</div>
+              </div>
+              <button class="btn-lime" id="addFundBtn">+ Tambah Reksadana</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Jenis</th>
+                    <th>Total Beli</th>
+                    <th>Unit</th>
+                    <th>NAB/Unit</th>
+                    <th>Nilai Kini</th>
+                    <th>Untung/Rugi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="fundsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMAS -->
+        <section id="section-gold" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tabungan Emas (BSI Gold · Antam · Pegadaian/Galeri24)</div>
+                <div class="muted">Catatan awal: BSI Gold 0,0234 g. Harga pasar wajib Anda perbarui sesuai sumber valid.</div>
+              </div>
+              <button class="btn-lime" id="addGoldBtn">+ Tambah Emas</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Penyedia</th>
+                    <th>Berat (g)</th>
+                    <th>Harga Beli/g</th>
+                    <th>Harga Pasar/g</th>
+                    <th>Modal</th>
+                    <th>Nilai Kini</th>
+                    <th>Untung/Rugi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="goldBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABUNGAN & DANA DARURAT -->
+        <section id="section-savings" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tabungan & Dana Darurat (Terpisah dari Modal Investasi)</div>
+                <div class="muted" id="emergencySummaryLine">Target dana darurat dapat diedit.</div>
+              </div>
+              <button class="btn-lime" id="addAccountBtn">+ Tambah Rekening</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Rekening</th>
+                    <th>Kategori</th>
+                    <th>Saldo (IDR)</th>
+                    <th>Catatan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRANSAKSI -->
+        <section id="section-transactions" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Buku Transaksi Lengkap</div>
+              <div class="row-gap">
+                <select id="txTypeFilter" class="select-sm">
+                  <option value="ALL">Semua Jenis</option>
+                  <option value="Pemasukan">Pemasukan</option>
+                  <option value="Pengeluaran">Pengeluaran</option>
+                  <option value="Menabung">Menabung</option>
+                  <option value="Pembelian Saham">Pembelian Saham</option>
+                  <option value="Pembelian Reksadana">Pembelian Reksadana</option>
+                  <option value="Pembelian Emas">Pembelian Emas</option>
+                  <option value="Penjualan Aset">Penjualan Aset</option>
+                  <option value="Dividen">Dividen</option>
+                  <option value="Imbal Hasil">Imbal Hasil</option>
+                </select>
+                <button class="btn-lime" id="addTxPageBtn">+ Catat Transaksi</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Nama</th>
+                    <th>Jenis</th>
+                    <th>Kategori</th>
+                    <th>Nominal</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="allTxBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TARGET & PROFIL -->
+        <section id="section-settings" class="section">
+          <div class="card">
+            <div class="card-title">Pengaturan Target, Profil & Alokasi Bulanan</div>
+            <form id="settingsForm" class="form-grid">
+              <label>Target Kekayaan (IDR)<input id="cfgGoalAmount" type="number" min="0" step="100000" /></label>
+              <label>Tahun Target<input id="cfgGoalYear" type="number" min="2026" max="2100" /></label>
+              <label>Asumsi Imbal Hasil Tahunan (%)<input id="cfgReturnRate" type="number" min="0" max="50" step="0.5" /></label>
+              <label>Target Dana Darurat (IDR)<input id="cfgEmergencyGoal" type="number" min="0" step="100000" /></label>
+              <label>Penghasilan Bulanan (IDR)<input id="cfgIncome" type="number" min="0" step="50000" /></label>
+              <label>Bantuan Orang Tua (IDR)<input id="cfgParents" type="number" min="0" step="50000" /></label>
+              <label>Kebutuhan Pribadi (IDR)<input id="cfgPersonal" type="number" min="0" step="50000" /></label>
+              <label>Investasi & Tabungan Rutin (IDR)<input id="cfgInvest" type="number" min="0" step="50000" /></label>
+              <label>Alokasi Saham Rutin (IDR)<input id="cfgStockMonthly" type="number" min="0" step="50000" /></label>
+              <label>Alokasi Reksadana Rutin (IDR)<input id="cfgFundMonthly" type="number" min="0" step="50000" /></label>
+              <label>Rencana Modal Awal (IDR)<input id="cfgInitialPlan" type="number" min="0" step="100000" /></label>
+              <label>Status Modal Awal<input id="cfgInitialStatus" type="text" /></label>
+              <div class="full-span">
+                <button class="btn-dark" type="submit">Simpan Pengaturan</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal">
+      <div class="card-head">
+        <div class="card-title" id="modalTitle">Form</div>
+        <button class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <form id="modalForm" class="modal-form"></form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -425,3 +425,216 @@
   <script src="app.js"></script>
 </body>
 </html>
+    <th>Tanggal</th>
+                        <th>Transaksi</th>
+                        <th>Jenis</th>
+                        <th>Nominal</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentTxBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SAHAM -->
+        <section id="section-stocks" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Portofolio Saham Syariah (Watchlist: SIDO, MPMX, TAPG, SMSM)</div>
+                <div class="muted">Periksa Daftar Efek Syariah (DES), fundamental, valuasi, dan riwayat dividen sebelum beli.</div>
+              </div>
+              <button class="btn-lime" id="addStockBtn">+ Tambah Saham</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Kode / Nama</th>
+                    <th>Lot</th>
+                    <th>Avg Beli</th>
+                    <th>Harga Pasar</th>
+                    <th>Modal</th>
+                    <th>Nilai Pasar</th>
+                    <th>Untung/Rugi</th>
+                    <th>Dividen</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="stocksBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- REKSADANA -->
+        <section id="section-funds" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Portofolio Reksadana Syariah</div>
+                <div class="muted">Sucorinvest Sharia Money Market Fund & Sucorinvest Sharia Sukuk Fund Kelas A.</div>
+              </div>
+              <button class="btn-lime" id="addFundBtn">+ Tambah Reksadana</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Produk</th>
+                    <th>Jenis</th>
+                    <th>Total Beli</th>
+                    <th>Unit</th>
+                    <th>NAB/Unit</th>
+                    <th>Nilai Kini</th>
+                    <th>Untung/Rugi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="fundsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMAS -->
+        <section id="section-gold" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tabungan Emas (BSI Gold · Antam · Pegadaian/Galeri24)</div>
+                <div class="muted">Catatan awal: BSI Gold 0,0234 g. Harga pasar wajib Anda perbarui sesuai sumber valid.</div>
+              </div>
+              <button class="btn-lime" id="addGoldBtn">+ Tambah Emas</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Penyedia</th>
+                    <th>Berat (g)</th>
+                    <th>Harga Beli/g</th>
+                    <th>Harga Pasar/g</th>
+                    <th>Modal</th>
+                    <th>Nilai Kini</th>
+                    <th>Untung/Rugi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="goldBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TABUNGAN & DANA DARURAT -->
+        <section id="section-savings" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="card-title">Tabungan & Dana Darurat (Terpisah dari Modal Investasi)</div>
+                <div class="muted" id="emergencySummaryLine">Target dana darurat dapat diedit.</div>
+              </div>
+              <button class="btn-lime" id="addAccountBtn">+ Tambah Rekening</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama Rekening</th>
+                    <th>Kategori</th>
+                    <th>Saldo (IDR)</th>
+                    <th>Catatan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TRANSAKSI -->
+        <section id="section-transactions" class="section">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Buku Transaksi Lengkap</div>
+              <div class="row-gap">
+                <select id="txTypeFilter" class="select-sm">
+                  <option value="ALL">Semua Jenis</option>
+                  <option value="Pemasukan">Pemasukan</option>
+                  <option value="Pengeluaran">Pengeluaran</option>
+                  <option value="Menabung">Menabung</option>
+                  <option value="Pembelian Saham">Pembelian Saham</option>
+                  <option value="Pembelian Reksadana">Pembelian Reksadana</option>
+                  <option value="Pembelian Emas">Pembelian Emas</option>
+                  <option value="Penjualan Aset">Penjualan Aset</option>
+                  <option value="Dividen">Dividen</option>
+                  <option value="Imbal Hasil">Imbal Hasil</option>
+                </select>
+                <button class="btn-lime" id="addTxPageBtn">+ Catat Transaksi</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Nama</th>
+                    <th>Jenis</th>
+                    <th>Kategori</th>
+                    <th>Nominal</th>
+                    <th>Keterangan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="allTxBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TARGET & PROFIL -->
+        <section id="section-settings" class="section">
+          <div class="card">
+            <div class="card-title">Pengaturan Target, Profil & Alokasi Bulanan</div>
+            <form id="settingsForm" class="form-grid">
+              <label>Target Kekayaan (IDR)<input id="cfgGoalAmount" type="number" min="0" step="100000" /></label>
+              <label>Tahun Target<input id="cfgGoalYear" type="number" min="2026" max="2100" /></label>
+              <label>Asumsi Imbal Hasil Tahunan (%)<input id="cfgReturnRate" type="number" min="0" max="50" step="0.5" /></label>
+              <label>Target Dana Darurat (IDR)<input id="cfgEmergencyGoal" type="number" min="0" step="100000" /></label>
+              <label>Penghasilan Bulanan (IDR)<input id="cfgIncome" type="number" min="0" step="50000" /></label>
+              <label>Bantuan Orang Tua (IDR)<input id="cfgParents" type="number" min="0" step="50000" /></label>
+              <label>Kebutuhan Pribadi (IDR)<input id="cfgPersonal" type="number" min="0" step="50000" /></label>
+              <label>Investasi & Tabungan Rutin (IDR)<input id="cfgInvest" type="number" min="0" step="50000" /></label>
+              <label>Alokasi Saham Rutin (IDR)<input id="cfgStockMonthly" type="number" min="0" step="50000" /></label>
+              <label>Alokasi Reksadana Rutin (IDR)<input id="cfgFundMonthly" type="number" min="0" step="50000" /></label>
+              <label>Rencana Modal Awal (IDR)<input id="cfgInitialPlan" type="number" min="0" step="100000" /></label>
+              <label>Status Modal Awal<input id="cfgInitialStatus" type="text" /></label>
+              <div class="full-span">
+                <button class="btn-dark" type="submit">Simpan Pengaturan</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal">
+      <div class="card-head">
+        <div class="card-title" id="modalTitle">Form</div>
+        <button class="icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <form id="modalForm" class="modal-form"></form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

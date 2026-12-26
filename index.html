@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14532d">
+<title>BISMILLAH 2031</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--green:#14532d;--light:#ecfdf5;--line:#d1fae5;--ink:#153326}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f5;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#14532d,#15803d);color:white;padding:26px 18px 30px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:24px}header p{margin:7px 0 0;opacity:.9}
+main{max-width:760px;margin:auto;padding:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #0f51320a}
+h2{font-size:18px;margin:0 0 12px;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:var(--light);border-radius:12px;padding:12px}.metric small{display:block;color:#466657}.metric strong{font-size:18px;display:block;margin-top:5px;overflow-wrap:anywhere}
+label{display:block;font-size:13px;color:#466657;margin:10px 0 5px}
+input,select,button{font:inherit;width:100%;padding:11px;border-radius:10px;border:1px solid #cbd5d1;background:white;color:var(--ink)}
+button{background:var(--green);color:white;border:0;font-weight:650;margin-top:10px}
+button.secondary{background:#e7f5ec;color:var(--green)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.progress{height:12px;background:#e5eee8;border-radius:99px;overflow:hidden;margin:10px 0}.bar{height:100%;background:#16a34a;width:0}
+.note{font-size:12px;color:#60766a;line-height:1.5}
+ul{padding-left:20px;margin-bottom:0}li{margin:7px 0}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>ب BISMILLAH 2031</h1><p>Langkah kecil, tujuan besar. Pantau perjalanan menuju Rp50 juta.</p></header>
+<main>
+<section class="card">
+<h2>Ringkasan keuangan</h2>
+<div class="grid">
+<div class="metric"><small>Target tabungan</small><strong id="targetView">Rp50.000.000</strong></div>
+<div class="metric"><small>Total tabungan saat ini</small><strong id="savedView">Rp0</strong></div>
+<div class="metric"><small>Sisa menuju target</small><strong id="remainingView">Rp50.000.000</strong></div>
+<div class="metric"><small>Persentase tercapai</small><strong id="percentView">0%</strong></div>
+</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</section>
+<section class="card">
+<h2>Pengaturan target</h2>
+<label>Target tabungan (Rp)</label><input id="target" type="number" min="0" step="100000" value="50000000">
+<label>Tabungan awal (Rp)</label><input id="saved" type="number" min="0" step="10000" value="0">
+<div class="row"><div><label>Pemasukan bulanan (Rp)</label><input id="income" type="number" min="0" value="3500000"></div><div><label>Investasi bulanan (Rp)</label><input id="invest" type="number" min="0" value="1000000"></div></div>
+<div class="row"><div><label>Bantuan keluarga (Rp)</label><input id="family" type="number" min="0" value="300000"></div><div><label>Pengeluaran pribadi (Rp)</label><input id="expense" type="number" min="0" value="300000"></div></div>
+<button id="saveSettings">Simpan pengaturan</button>
+</section>
+<section class="card">
+<h2>Catat transaksi</h2>
+<div class="row"><div><label>Jenis transaksi</label><select id="kind"><option value="masuk">Uang masuk</option><option value="keluar">Uang keluar</option><option value="investasi">Investasi</option></select></div><div><label>Nominal (Rp)</label><input id="amount" type="number" min="1" placeholder="Contoh: 100000"></div></div>
+<label>Keterangan</label><input id="desc" placeholder="Contoh: gaji, makan, beli saham">
+<button id="addTransaction">Simpan transaksi</button>
+<ul id="transactions"></ul>
+</section>
+<section class="card">
+<h2>Portofolio investasi</h2>
+<label>Nama saham / reksadana</label><input id="assetName" placeholder="Contoh: SIDO / reksadana syariah">
+<label>Nilai saat ini (Rp)</label><input id="assetValue" type="number" min="0" placeholder="Contoh: 2500000">
+<button id="addAsset">Tambah / perbarui aset</button>
+<ul id="assets"></ul>
+</section>
+<section class="card">
+<h2>Catatan</h2>
+<p class="note">Data disimpan di browser HP ini. Jika data browser dihapus atau berganti perangkat, data tidak otomatis ikut pindah. Buat cadangan secara berkala. Fitur dasar dapat dibuka offline setelah website dipublikasikan dan dibuka online setidaknya sekali.</p>
+<button class="secondary" id="export">Unduh cadangan data</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id), rupiah=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
+let data={target:50000000,saved:0,income:3500000,invest:1000000,family:300000,expense:300000,transactions:[],assets:[]};
+try{data={...data,...JSON.parse(localStorage.getItem('bismillah2031')||'{}')}}catch(e){}
+function persist(){localStorage.setItem('bismillah2031',JSON.stringify(data));render()}
+function fill(){['target','saved','income','invest','family','expense'].forEach(k=>$(k).value=data[k]??0);render()}
+function render(){
+const total=Number(data.saved||0), target=Number(data.target||0), pct=target>0?Math.min(100,total/target*100):0;
+$('targetView').textContent=rupiah(target);$('savedView').textContent=rupiah(total);$('remainingView').textContent=rupiah(Math.max(0,target-total));$('percentView').textContent=pct.toFixed(1)+'%';$('bar').style.width=pct+'%';
+$('transactions').innerHTML=data.transactions.length?data.transactions.slice().reverse().map(t=>`<li>${t.kind==='keluar'?'−': '+'} ${rupiah(t.amount)} — ${escapeHtml(t.desc||t.kind)}</li>`).join(''):'<li>Belum ada transaksi.</li>';
+$('assets').innerHTML=data.assets.length?data.assets.map(a=>`<li>${escapeHtml(a.name)} — ${rupiah(a.value)}</li>`).join(''):'<li>Belum ada aset.</li>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('saveSettings').onclick=()=>{['target','saved','income','invest','family','expense'].forEach(k=>data[k]=Math.max(0,Number($(k).value)||0));persist()};
+$('addTransaction').onclick=()=>{let amount=Number($('amount').value);if(!amount||amount<1){alert('Masukkan nominal transaksi.');return}let kind=$('kind').value;data.transactions.push({kind,amount,desc:$('desc').value,date:new Date().toISOString()});if(kind==='masuk')data.saved+=amount;if(kind==='keluar')data.saved=Math.max(0,data.saved-amount);if(kind==='investasi')data.saved=Math.max(0,data.saved-amount);$('amount').value='';$('desc').value='';persist()};
+$('addAsset').onclick=()=>{let name=$('assetName').value.trim(),value=Number($('assetValue').value);if(!name||value<0||!$('assetValue').value){alert('Isi nama aset dan nilainya.');return}let found=data.assets.find(a=>a.name.toLowerCase()===name.toLowerCase());if(found)found.value=value;else data.assets.push({name,value});$('assetName').value='';$('assetValue').value='';persist()};
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-bismillah-2031.json';a.click();URL.revokeObjectURL(a.href)};
+fill();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

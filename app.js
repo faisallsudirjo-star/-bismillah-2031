@@ -365,6 +365,8 @@ function renderAll() {
   setVal("cfgFundMonthly", cfg.fundMonthly);
   setVal("cfgInitialPlan", cfg.initialCapitalPlan);
   setVal("cfgInitialStatus", cfg.initialCapitalStatus);
+setText("initialPlanVal", formatIDR(cfg.initialCapitalPlan || 0));
+setText("initialPlanStatusText", `Status: ${cfg.initialCapitalStatus || "Rencana"}`);
 }
 
 // Navigation

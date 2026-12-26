@@ -529,6 +529,77 @@ document.getElementById("resetBtn").addEventListener("click", () => {
     renderAll();
   }
 });
+function parseQuickTextToAsset(raw) {
+  const txt = raw.trim();
+  if (!txt) return null;
+
+  // 1. Jika berupa JSON dari AI, langsung pakai
+  if (txt.startsWith("{")) {
+    return JSON.parse(txt);
+  }
+
+  // 2. Parser cepat teks biasa, contoh: "SIDO harga 340" atau "BSI Gold 0.5g harga 1500000"
+  const upper = txt.toUpperCase();
+  const priceMatch = txt.match(/(?:harga|pasar|rp)?\s*([0-9][0-9.,]*)/i);
+  const num = priceMatch ? Number(priceMatch[1].replace(/\./g, "").replace(",", ".")) : 0;
+
+  if (/\b(SIDO|MPMX|TAPG|SMSM|[A-Z]{4})\b/.test(upper) && /saham|lot|order|harga|pasar/i.test(txt)) {
+    const code = upper.match(/\b[A-Z]{4}\b/)[0];
+    const lotMatch = txt.match(/(\d+)\s*lot/i);
+    return lotMatch
+      ? { assetType: "stock", docType: "trade_buy", code, lots: Number(lotMatch[1]), pricePerShare: num }
+      : { assetType: "stock", docType: "orderbook", code, marketPrice: num };
+  }
+
+  if (/emas|gold|antam|pegadaian|galeri24/i.test(txt)) {
+    const gramMatch = txt.match(/([0-9]+(?:[.,][0-9]+)?)\s*g/i);
+    return {
+      assetType: "gold",
+      docType: "snapshot",
+      provider: /bsi/i.test(txt) ? "BSI Gold" : /antam/i.test(txt) ? "Antam" : "Emas",
+      grams: gramMatch ? Number(gramMatch[1].replace(",", ".")) : undefined,
+      marketPrice: num || undefined
+    };
+  }
+
+  if (/reksadana|sucor|sukuk|money market|nab/i.test(txt)) {
+    return { assetType: "fund", docType: "snapshot", name: txt.split(/\s+nab|\s+harga/i)[0], nav: num || undefined };
+  }
+
+  if (/darurat|tabungan|saldo|rekening/i.test(txt)) {
+    return {
+      assetType: "account",
+      docType: "snapshot",
+      accountName: /darurat/i.test(txt) ? "Dana Darurat" : "Tabungan Utama",
+      category: /darurat/i.test(txt) ? "Dana Darurat" : "Tabungan",
+      balance: num
+    };
+  }
+  return null;
+}
+
+function openAutoFillModal() {
+  openModal("Auto-Isi Aset (JSON / Teks AI)", `
+    <label>Tempel JSON atau Teks Hasil Bacaan AI
+      <textarea name="payload" rows="6" required placeholder='{"assetType":"stock","docType":"orderbook","code":"SIDO","marketPrice":340}'></textarea>
+    </label>
+  `, fd => {
+    try {
+      const parsed = parseQuickTextToAsset(String(fd.get("payload") || ""));
+      if (!parsed) return alert("Format belum dikenali.");
+      applyParsedAsset(parsed);
+    } catch (e) {
+      alert("JSON tidak valid: " + e.message);
+    }
+  });
+}
+
+document.getElementById("quickAddTxBtn")?.insertAdjacentHTML(
+  "beforebegin",
+  `<button class="btn-outline sm" id="autoFillBtn" type="button">⚡ Auto-Isi</button>`
+);
+document.getElementById("autoFillBtn")?.addEventListener("click", openAutoFillModal);
+
 
 document.getElementById("globalSearch").addEventListener("input", renderAll);
 document.getElementById("txTypeFilter").addEventListener("change", renderAll);

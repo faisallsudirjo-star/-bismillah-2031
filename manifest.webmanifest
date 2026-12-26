@@ -1,12 +1,12 @@
 {
   "name": "BISMILLAH 2031",
-  "short_name": "BISMILLAH 2031",
+  "short_name": "BISMILLAH",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f8f5",
-  "theme_color": "#14532d",
-  "description": "Dashboard tabungan dan investasi pribadi menuju 2031.",
+  "background_color": "#07130f",
+  "theme_color": "#071b16",
+  "description": "Dashboard keuangan pribadi menuju 2031",
   "icons": [
     {
       "src": "icons/icon-192.png",
